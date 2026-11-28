@@ -4,321 +4,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emily Land | Art & The Living World</title>
+<title>Emily Land | Art & The Vessel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --night: #111b25;
-  --deep: #1b2a32;
-  --cream: #eee8da;
-  --muted: #b9b3a5;
-  --clay: #a96f55;
-  --moss: #78816b;
-  --gold: #c8ad7d;
+  --night: #171b2a;
+  --night-soft: #222536;
+  --wine: #653b49;
+  --rose: #b47e83;
+  --blush: #d7b8ad;
+  --gold: #b89b6b;
+  --parchment: #eee5d6;
+  --ink: #332b30;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Berkshire Swash", cursive;
 }
+
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--night);
-  color: var(--cream);
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.7;
+  color: var(--parchment);
+  font-family: var(--serif);
 }
-a { color: inherit; text-decoration: none; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.symbol-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Small reusable illustrations */
+
+.symbol {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* HEADER */
+
 header {
+  padding: 24px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 26px 7%;
-  border-bottom: 1px solid #ffffff18;
+  border-bottom: 1px solid rgba(184,155,107,.25);
 }
-.logo {
-  font-family: Arial, sans-serif;
-  letter-spacing: .18em;
-  font-size: 13px;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blush);
 }
-nav { display: flex; gap: 25px; }
-nav a {
-  font: 10px Arial, sans-serif;
-  letter-spacing: .16em;
-  color: var(--muted);
+
+.brand-mark {
+  width: 55px;
+  height: 65px;
+  color: var(--gold);
 }
+
+.brand-name {
+  font-family: var(--script);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
 nav a:hover { color: var(--gold); }
+
+/* HERO */
+
 .hero {
   min-height: 650px;
-  padding: 110px 8% 100px;
+  padding: 100px 8% 110px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  text-align: center;
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 48%, #52616a55, transparent 38%),
-    radial-gradient(ellipse at 20% 90%, #78816b30, transparent 40%),
-    var(--night);
+    radial-gradient(ellipse at 50% 45%, #353044 0%, var(--night) 68%);
 }
-.hero-art {
-  position: absolute;
-  width: 390px;
-  height: 390px;
-  right: 9%;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 1px solid #c8ad7d66;
-  border-radius: 50%;
-  opacity: .7;
-}
-.hero-art:before, .hero-art:after {
+
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
-  inset: 35px;
-  border: 1px solid #c8ad7d77;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(184,155,107,.13);
   border-radius: 50%;
-  transform: rotate(45deg) scaleX(.55);
 }
-.hero-art:after {
-  transform: rotate(-45deg) scaleX(.55);
+
+.hero::before { transform: scale(1.4); }
+.hero::after { transform: scale(1.8); }
+
+.hero-content {
+  position: relative;
+  z-index: 1;
 }
-.hero-inner { position: relative; z-index: 1; max-width: 650px; }
+
 .eyebrow {
-  font: 10px Arial, sans-serif;
-  letter-spacing: .28em;
+  font-family: "Jost", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
   color: var(--gold);
+}
+
+.hero-emblem {
+  width: 145px;
+  height: 145px;
+  color: var(--gold);
+  margin: 0 auto 22px;
+}
+
+.hero h1 {
+  font-family: var(--script);
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 400;
+  color: var(--blush);
+  line-height: 1;
+  margin: 5px 0 20px;
+}
+
+.hero-subtitle {
+  font-style: italic;
+  font-size: 23px;
+  color: var(--parchment);
+  letter-spacing: 1px;
+}
+
+.hero-note {
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-top: 48px;
   text-transform: uppercase;
 }
-h1 {
-  font-size: clamp(64px, 10vw, 112px);
-  font-weight: normal;
-  line-height: .98;
-  margin: 25px 0;
-}
-.hero p {
-  max-width: 490px;
-  color: var(--muted);
-  font-size: 18px;
-}
-.link {
-  display: inline-block;
-  margin-top: 25px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--gold);
-  color: var(--cream);
-  font: 10px Arial, sans-serif;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
+
+/* INTRODUCTION */
+
 .intro {
-  padding: 85px 12%;
-  text-align: center;
-  background: var(--cream);
-  color: var(--night);
-}
-.intro p {
-  max-width: 760px;
-  margin: auto;
-  font-size: clamp(25px, 4vw, 38px);
-  line-height: 1.4;
-}
-.section { padding: 100px 8%; }
-.section-heading {
-  font-size: 42px;
-  font-weight: normal;
-  margin: 12px 0 45px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-.tile { display: block; }
-.tile-art {
-  min-height: 310px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--deep);
-  position: relative;
-}
-.tile:nth-child(2) .tile-art { background: #29332f; }
-.tile:nth-child(3) .tile-art { background: #40332e; }
-.shape {
-  width: 165px;
-  height: 210px;
-  border: 1px solid #c8ad7d99;
-  border-radius: 50% 50% 45% 45%;
-  transform: rotate(25deg);
-  position: relative;
-}
-.shape:before {
-  content: "";
-  position: absolute;
-  width: 110px;
-  height: 110px;
-  border: 1px solid #c8ad7d99;
-  border-radius: 50%;
-  top: 48px;
-  left: 25px;
-}
-.tile:nth-child(2) .shape {
-  transform: rotate(-35deg);
-  border-radius: 48%;
-  border-color: #c6a58b;
-}
-.tile:nth-child(3) .shape {
-  transform: rotate(0deg) scale(.85);
-  border-radius: 0;
-  border-color: #c8ad7d;
-}
-.tile h3 {
-  font-size: 25px;
-  font-weight: normal;
-  margin: 22px 0 5px;
-}
-.tile p { color: var(--muted); font-size: 14px; margin-top: 0; }
-.vessel {
-  background: #e8e0d1;
-  color: var(--night);
+  background: var(--parchment);
+  color: var(--ink);
   text-align: center;
   padding: 100px 12%;
 }
-.vessel blockquote {
-  max-width: 800px;
-  margin: 35px auto 0;
-  font-size: clamp(25px, 4vw, 39px);
-  line-height: 1.4;
+
+.intro .ornament {
+  width: 44px;
+  height: 44px;
+  color: var(--wine);
+  margin-bottom: 22px;
 }
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
+
+.intro h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  max-width: 760px;
+  margin: 0 auto 25px;
 }
-.about-mark {
-  min-height: 390px;
-  background:
-    radial-gradient(circle, transparent 30%, #c8ad7d55 31%, transparent 32%),
-    radial-gradient(ellipse, #78816b88, transparent 65%),
-    var(--deep);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+.intro p {
+  font-size: 20px;
+  font-style: italic;
+  max-width: 580px;
+  line-height: 1.6;
+  margin: auto;
 }
-.about-mark span {
-  font-size: 100px;
-  color: var(--gold);
-  opacity: .75;
-}
-.about p { color: var(--muted); }
-.contact {
-  text-align: center;
+
+/* THREE PATHS */
+
+.paths {
   padding: 100px 8%;
-  background: var(--deep);
+  text-align: center;
 }
-.contact h2 { font-size: 48px; font-weight: normal; }
+
+.section-heading {
+  font-size: 42px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--blush);
+  margin: 0 0 55px;
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.path {
+  padding: 42px 25px;
+  border: 1px solid rgba(184,155,107,.35);
+  background: rgba(255,255,255,.025);
+  transition: background .3s;
+}
+
+.path:hover { background: rgba(255,255,255,.07); }
+
+.path-icon {
+  width: 68px;
+  height: 78px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.path h3 {
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--blush);
+  margin: 0 0 12px;
+}
+
+.path p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--parchment);
+}
+
+/* THE VESSEL */
+
+.vessel {
+  background: var(--wine);
+  padding: 100px 12%;
+  text-align: center;
+}
+
+.vessel-emblem {
+  width: 125px;
+  height: 125px;
+  color: var(--blush);
+  margin-bottom: 20px;
+}
+
+.vessel h2 {
+  font-size: 48px;
+  font-weight: 400;
+  font-style: italic;
+  margin: 0 0 25px;
+}
+
+.vessel blockquote {
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.35;
+  font-style: italic;
+  max-width: 760px;
+  margin: auto;
+  color: var(--parchment);
+}
+
+/* ABOUT */
+
+.about {
+  padding: 105px 12%;
+  background: var(--parchment);
+  color: var(--ink);
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 48px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 95px 10%;
+  text-align: center;
+  background: var(--night-soft);
+}
+
+.contact h2 {
+  font-size: 48px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--blush);
+}
+
+.contact p {
+  font-size: 20px;
+  color: var(--parchment);
+}
+
+.contact a {
+  display: inline-block;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 7px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
 footer {
-  padding: 30px 8%;
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font: 10px Arial, sans-serif;
-  letter-spacing: .12em;
+  padding: 28px;
+  text-align: center;
+  color: var(--gold);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
+
 @media (max-width: 700px) {
-  header { flex-direction: column; gap: 18px; }
-  nav { gap: 14px; flex-wrap: wrap; justify-content: center; }
-  .hero { min-height: 570px; padding-top: 80px; }
-  .hero-art { width: 230px; height: 230px; right: -65px; top: 65%; opacity: .35; }
-  .grid, .about { grid-template-columns: 1fr; }
-  .tile-art { min-height: 250px; }
-  .section { padding: 75px 8%; }
-  footer { flex-direction: column; gap: 10px; }
+  header { flex-direction: column; gap: 22px; }
+  nav { gap: 17px; flex-wrap: wrap; justify-content: center; }
+  .hero { min-height: 560px; }
+  .path-grid { grid-template-columns: 1fr; }
+  .intro, .about { padding: 75px 8%; }
 }
 </style>
 </head>
+
 <body>
 
+<!-- SYMBOL LIBRARY
+     To change a symbol later, edit its drawing here.
+     The rest of the website can stay exactly as it is.
+-->
+
+<svg class="symbol-library" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- CUP HOLDING A ROSE: initial Emily Land signature -->
+  <symbol id="cup-rose" viewBox="0 0 100 120">
+    <g class="symbol">
+      <!-- rose stem -->
+      <path d="M50 67 C48 48 57 34 51 17"/>
+      <path d="M51 47 C36 44 31 34 30 29 C42 29 49 36 51 47Z"/>
+      <path d="M52 55 C65 51 71 41 72 35 C59 37 54 45 52 55Z"/>
+
+      <!-- loose rose -->
+      <path d="M51 22 C39 14 34 23 40 30 C31 33 38 43 47 39 C53 47 64 39 59 32 C69 25 60 15 53 21 C51 16 49 16 51 22Z"/>
+      <path d="M48 26 C43 31 49 37 54 32 C59 28 53 24 48 26Z"/>
+      <path d="M41 21 C44 17 49 18 51 22"/>
+      <path d="M57 19 C62 19 64 24 60 28"/>
+
+      <!-- cup -->
+      <path d="M25 62 Q50 72 75 62 L68 94 Q50 105 32 94Z"/>
+      <path d="M75 67 C91 62 91 84 69 84"/>
+      <path d="M32 99 Q50 106 68 99"/>
+      <path d="M39 109 Q50 113 61 109"/>
+      <path d="M26 62 Q50 70 74 62"/>
+    </g>
+  </symbol>
+
+  <!-- MANY-PETALED ROSE IN A CIRCLE -->
+  <symbol id="rose-wheel" viewBox="0 0 120 120">
+    <g class="symbol">
+      <circle cx="60" cy="60" r="53"/>
+      <circle cx="60" cy="60" r="44"/>
+      <path d="M60 7 V113 M7 60 H113"/>
+      <path d="M23 23 L97 97 M97 23 L23 97"/>
+      <path d="M60 60 C40 46 43 30 60 20 C77 30 80 46 60 60Z"/>
+      <path d="M60 60 C74 40 90 43 100 60 C90 77 74 80 60 60Z"/>
+      <path d="M60 60 C80 74 77 90 60 100 C43 90 40 74 60 60Z"/>
+      <path d="M60 60 C46 80 30 77 20 60 C30 43 46 40 60 60Z"/>
+      <path d="M60 37 C71 44 71 53 60 60 C49 53 49 44 60 37Z"/>
+      <path d="M83 60 C76 71 67 71 60 60 C67 49 76 49 83 60Z"/>
+      <path d="M60 83 C49 76 49 67 60 60 C71 67 71 76 60 83Z"/>
+      <path d="M37 60 C44 49 53 49 60 60 C53 71 44 71 37 60Z"/>
+      <circle cx="60" cy="60" r="5"/>
+    </g>
+  </symbol>
+
+  <!-- SIMPLE CUP -->
+  <symbol id="cup" viewBox="0 0 100 100">
+    <g class="symbol">
+      <path d="M25 30 Q50 39 75 30 L68 76 Q50 86 32 76Z"/>
+      <path d="M75 36 C94 29 94 57 70 58"/>
+      <path d="M35 87 Q50 92 65 87"/>
+    </g>
+  </symbol>
+
+  <!-- SEED -->
+  <symbol id="seed" viewBox="0 0 100 100">
+    <g class="symbol">
+      <path d="M50 83 C15 64 35 21 69 18 C79 51 68 72 50 83Z"/>
+      <path d="M50 83 C48 58 54 39 69 18"/>
+      <path d="M51 58 C40 46 34 43 29 43"/>
+    </g>
+  </symbol>
+
+  <!-- FLAME -->
+  <symbol id="flame" viewBox="0 0 100 100">
+    <g class="symbol">
+      <path d="M51 12 C59 34 35 40 38 59 C25 51 28 38 28 38 C10 65 31 89 51 89 C75 89 88 63 71 42 C71 57 62 58 62 58 C69 39 57 23 51 12Z"/>
+      <path d="M51 53 C61 65 59 78 50 81 C40 78 40 67 51 53Z"/>
+    </g>
+  </symbol>
+
+</svg>
+
 <header>
-  <a class="logo" href="#">EMILY LAND</a>
+  <a class="brand" href="#home">
+    <svg class="brand-mark" viewBox="0 0 100 120">
+      <use href="#cup-rose"/>
+    </svg>
+    <span class="brand-name">Emily Land</span>
+  </a>
+
   <nav>
-    <a href="#art">THE ART</a>
-    <a href="#vessel">THE VESSEL</a>
-    <a href="#offerings">OFFERINGS</a>
-    <a href="#about">ABOUT</a>
-    <a href="#contact">CONTACT</a>
+    <a href="#art">The Art</a>
+    <a href="#vessel">The Vessel</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-art"></div>
-  <div class="hero-inner">
-    <div class="eyebrow">Art · Spirit · The Living World</div>
-    <h1>Emily<br>Land</h1>
-    <p>A creative world exploring the meeting place of art, spirit, nature, and the sacred architecture of being human.</p>
-    <a class="link" href="#art">Enter the world</a>
-  </div>
-</section>
 
-<section class="intro">
-  <p>Art as a way of listening. A way of remembering. A way of bringing the unseen into form.</p>
-</section>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">Art · Spirit · The Living World</p>
 
-<section class="section" id="art">
-  <div class="eyebrow">A growing body of work</div>
-  <h2 class="section-heading">Explore the world</h2>
-  <div class="grid">
-    <a class="tile" href="#contact">
-      <div class="tile-art"><div class="shape"></div></div>
-      <h3>The Art</h3>
-      <p>Paintings, collections, and visual explorations.</p>
-    </a>
-    <a class="tile" href="#vessel">
-      <div class="tile-art"><div class="shape"></div></div>
-      <h3>The Vessel</h3>
-      <p>Creative practice, healing, and the wisdom of the body.</p>
-    </a>
-    <a class="tile" href="#offerings">
-      <div class="tile-art"><div class="shape"></div></div>
-      <h3>Offerings</h3>
-      <p>Astrology, intuitive work, and creative gatherings.</p>
-    </a>
-  </div>
-</section>
+      <svg class="hero-emblem" viewBox="0 0 120 120">
+        <use href="#rose-wheel"/>
+      </svg>
 
-<section class="vessel" id="vessel">
-  <div class="eyebrow">The Vessel</div>
-  <blockquote>“We are born thru the vessel, we live in the vessel, and one day, the vessel releases us.”</blockquote>
-</section>
-
-<section class="section" id="about">
-  <div class="about">
-    <div class="about-mark"><span>✧</span></div>
-    <div>
-      <div class="eyebrow">The artist</div>
-      <h2 class="section-heading">A life in the making</h2>
-      <p>Emily Land is an intuitive artist whose work explores the relationship between the inner world and the living world around us.</p>
-      <p>Through painting, symbolism, and creative exploration, she follows the threads connecting nature, spirit, the body, and the mysteries of being human.</p>
+      <h1>Emily Land</h1>
+      <p class="hero-subtitle">A living practice of art and devotion</p>
+      <p class="hero-note">Welcome to the world of the Vessel</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="offerings">
-  <div class="eyebrow">Ways to connect</div>
-  <h2 class="section-heading">Offerings</h2>
-  <p style="max-width:650px;color:var(--muted)">A place for creative and intuitive work to unfold. More information about sessions, astrology, and gatherings will find its home here.</p>
-</section>
+  <section class="intro">
+    <svg class="ornament" viewBox="0 0 100 100">
+      <use href="#seed" class="symbol"/>
+    </svg>
 
-<section class="contact" id="contact">
-  <div class="eyebrow">Stay connected</div>
-  <h2>Come a little closer.</h2>
-  <p style="color:var(--muted)">For inquiries, collaborations, and commissions.</p>
-</section>
+    <h2>Art as a way of listening. A way of remembering.</h2>
+    <p>
+      A meeting place for the seen and unseen.
+      A creative practice rooted in beauty, spirit,
+      the body, and the living world.
+    </p>
+  </section>
+
+  <section class="paths" id="art">
+    <p class="eyebrow">Enter the world</p>
+    <h2 class="section-heading">Ways of exploring</h2>
+
+    <div class="path-grid">
+
+      <a class="path" href="#art">
+        <svg class="path-icon" viewBox="0 0 100 100">
+          <use href="#rose-wheel"/>
+        </svg>
+        <h3>The Art</h3>
+        <p>Paintings, collections, and works born through intuition.</p>
+      </a>
+
+      <a class="path" href="#vessel">
+        <svg class="path-icon" viewBox="0 0 100 100">
+          <use href="#cup"/>
+        </svg>
+        <h3>The Vessel</h3>
+        <p>An unfolding exploration of creativity, healing, and becoming.</p>
+      </a>
+
+      <a class="path" href="#contact">
+        <svg class="path-icon" viewBox="0 0 100 100">
+          <use href="#flame"/>
+        </svg>
+        <h3>Offerings</h3>
+        <p>Creative experiences and intuitive ways of working together.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="vessel" id="vessel">
+    <svg class="vessel-emblem" viewBox="0 0 120 120">
+      <use href="#rose-wheel"/>
+    </svg>
+
+    <p class="eyebrow">The Vessel</p>
+    <h2>A living mystery</h2>
+
+    <blockquote>
+      We are born thru the vessel, we live in the vessel,
+      and one day, the vessel releases us.
+    </blockquote>
+  </section>
+
+  <section class="about" id="about">
+    <p class="eyebrow">The artist</p>
+    <h2>About Emily</h2>
+    <p>
+      An intuitive artist exploring the meeting of
+      nature, spirit, memory, and form. Through painting
+      and creative practice, Emily gives shape to the
+      things that are difficult to put into words.
+    </p>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="eyebrow">A point of connection</p>
+    <h2>Come a little closer</h2>
+    <p>For artwork, inquiries, and creative offerings.</p>
+    <a href="mailto:hello@emilylandart.com">Get in touch</a>
+  </section>
+
 </main>
 
 <footer>
-  <span>EMILY LAND</span>
-  <span>ART · SPIRIT · THE LIVING WORLD</span>
+  EMILY LAND · ART & THE VESSEL
 </footer>
 
 </body>
