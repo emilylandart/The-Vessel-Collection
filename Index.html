@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emily Land | The Vessel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101b2b;
+      color: #f2eee5;
+      font-family: Georgia, serif;
+    }
+    header {
+      padding: 28px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #526071;
+    }
+    .name { font-size: 24px; letter-spacing: 3px; }
+    nav a {
+      color: #f2eee5;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 70px 24px;
+    }
+    .eyebrow {
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #c7b99e;
+    }
+    h1 {
+      font-size: clamp(54px, 10vw, 110px);
+      font-weight: normal;
+      margin: 25px 0;
+      letter-spacing: 2px;
+    }
+    .intro {
+      max-width: 580px;
+      font-size: 19px;
+      line-height: 1.8;
+      color: #d4d0c7;
+    }
+    .section {
+      padding: 90px 10%;
+      text-align: center;
+      border-top: 1px solid #526071;
+    }
+    h2 {
+      font-size: 38px;
+      font-weight: normal;
+      margin-bottom: 24px;
+    }
+    .section p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+      line-height: 1.9;
+      color: #d4d0c7;
+    }
+    footer {
+      padding: 35px;
+      text-align: center;
+      color: #c7b99e;
+      border-top: 1px solid #526071;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 20px; }
+      nav a { margin: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="name">EMILY LAND</div>
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#art">ART</a>
+      <a href="#offerings">OFFERINGS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">ART · SPIRIT · CREATION</div>
+      <h1>The Vessel</h1>
+      <p class="intro">
+        An exploration of art, healing, and the sacred architecture
+        of being human.
+      </p>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About</h2>
+      <p>
+        I am Emily Land, an artist exploring the meeting place of
+        creativity, spirituality, and the natural world.
+        This is a space for the work, the process, and the unfolding.
+      </p>
+    </section>
+
+    <section class="section" id="art">
+      <h2>The Art</h2>
+      <p>
+        A collection of paintings and visual explorations.
+        More of the work will find its home here soon.
+      </p>
+    </section>
+
+    <section class="section" id="offerings">
+      <h2>Offerings</h2>
+      <p>
+        Creative and intuitive offerings rooted in art,
+        reflection, and connection.
+      </p>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <p>
+        For inquiries and connection, please reach out.
+      </p>
+    </section>
+  </main>
+
+  <footer>EMILY LAND · THE VESSEL</footer>
+</body>
+</html>
